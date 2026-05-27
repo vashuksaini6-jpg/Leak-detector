@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNL | Forensic Leak Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #000000; color: #E5E7EB; font-family: 'Courier New', monospace; }
+        .neon-border { border: 1px solid #00F2FF; box-shadow: 0 0 10px #00F2FF; }
+        .leak-pulse { animation: pulse 2s infinite; color: #FF0000; font-weight: bold; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body class="p-6">
+    <div class="max-w-md mx-auto neon-border bg-gray-900 p-8 rounded-lg">
+        <h1 class="text-cyan-400 text-xl mb-4 text-center">THINK NEW LABS: FORENSIC AUDIT</h1>
+        
+        <!-- CALCULATOR SECTION -->
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs">AVERAGE JOB VALUE ($)</label>
+                <input type="number" id="jobValue" value="2000" class="w-full bg-black border border-gray-700 p-2 text-green-400">
+            </div>
+            <div>
+                <label class="block text-xs">MONTHLY INQUIRIES</label>
+                <input type="number" id="inquiries" value="20" class="w-full bg-black border border-gray-700 p-2 text-green-400">
+            </div>
+            <button onclick="calculate()" class="w-full bg-cyan-600 text-black font-bold py-2 hover:bg-cyan-400">INITIALIZE CALCULATION</button>
+        </div>
+
+        <div id="resultZone" class="mt-8 hidden text-center">
+            <p class="text-xs">ESTIMATED MONTHLY REVENUE LEAK:</p>
+            <p id="leakAmount" class="text-4xl leak-pulse mb-4">$0</p>
+            <p class="text-xs text-red-500 mb-6">STATUS: CRITICAL INFRASTRUCTURE FAILURE</p>
+            
+            <!-- THE TRAP (FORMSPREE INTEGRATED) -->
+            <form action="https://formspree.io/f/mpqnaydw" method="POST" class="space-y-4 border-t border-gray-800 pt-6">
+                <input type="text" name="name" placeholder="OWNER NAME" required class="w-full bg-black border border-gray-700 p-2 text-white">
+                <input type="text" name="business" placeholder="BUSINESS NAME" required class="w-full bg-black border border-gray-700 p-2 text-white">
+                <input type="email" name="email" placeholder="CONTACT EMAIL" required class="w-full bg-black border border-gray-700 p-2 text-white">
+                <input type="hidden" id="hiddenLeak" name="calculated_leak" value="">
+                <button type="submit" class="w-full bg-red-600 text-white font-bold py-3 hover:bg-red-500">INITIALIZE SYSTEM PATCH </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const v = document.getElementById('jobValue').value;
+            const i = document.getElementById('inquiries').value;
+            const leak = (i * v) * 0.04; // Logic: Losing 4% conversion gap
+            document.getElementById('leakAmount').innerText = "$" + leak.toLocaleString();
+            document.getElementById('hiddenLeak').value = "$" + leak;
+            document.getElementById('resultZone').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
